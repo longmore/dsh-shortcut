@@ -6,7 +6,8 @@ A customizable keyboard shortcut center for DSH
 
 ## Features
 
-- Open the shortcut center with `Command+Shift+K` on macOS or `Ctrl+Shift+K` elsewhere.
+- Default bindings use `Mod+Key`: Command on macOS and Ctrl on Windows/Linux. Custom bindings may use any modifier combination.
+- Open the shortcut center with `Command+K` on macOS or `Ctrl+K` elsewhere.
 - Manage every binding from the native DSH Settings → Shortcuts tab, including search.
 - Follow DSH's Chinese/English language setting immediately, including an already-open Shortcut Center and status messages.
 - Focus the composer, create a session, open Settings, or move between sessions without reaching for the mouse.
@@ -17,16 +18,20 @@ A customizable keyboard shortcut center for DSH
 - Open the same panel through the native `/shortcuts` command.
 - Remove global listeners, styles, and DOM nodes cleanly when the plugin unloads.
 
+## Screenshot
+
+![DSH Shortcut settings example](docs/images/dsh-shortcut-settings.png)
+
 ## Default shortcuts
 
 | Action | macOS | Windows/Linux |
 |---|---|---|
-| Open Shortcut Center | `Command+Shift+K` | `Ctrl+Shift+K` |
-| Focus composer | `Command+Option+F` | `Ctrl+Alt+F` |
-| New session | `Command+Option+N` | `Ctrl+Alt+N` |
-| Open Settings | `Command+Option+,` | `Ctrl+Alt+,` |
-| Previous session | `Command+Option+Up` | `Ctrl+Alt+Up` |
-| Next session | `Command+Option+Down` | `Ctrl+Alt+Down` |
+| Open Shortcut Center | `Command+K` | `Ctrl+K` |
+| Focus composer | `Command+F` | `Ctrl+F` |
+| New session | `Command+N` | `Ctrl+N` |
+| Open Settings | `Command+,` | `Ctrl+,` |
+| Previous session | `Command+Up` | `Ctrl+Up` |
+| Next session | `Command+Down` | `Ctrl+Down` |
 
 ## Development
 

@@ -45,9 +45,9 @@ describe('shortcut center lifecycle', () => {
     vi.restoreAllMocks()
   })
 
-  it('opens from Command-Shift-K and disposes all owned DOM', () => {
+  it('opens from Command-K and disposes all owned DOM', () => {
     const center = mount()
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, shiftKey: true }))
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))
     expect(document.querySelector('[data-dsh-shortcut-root]')).not.toBeNull()
     expect(document.getElementById('dsh-shortcut-style')).not.toBeNull()
     center.dispose()
@@ -59,7 +59,7 @@ describe('shortcut center lifecycle', () => {
     const center = mount()
     center.open()
     document.querySelector<HTMLButtonElement>('[data-dsh-shortcut-binding="focus-composer"]')?.click()
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'g', metaKey: true, altKey: true }))
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'g', metaKey: true }))
     const stored = JSON.parse(window.localStorage.getItem('dsh.shortcut.bindings.v1') ?? '{}') as {
       'focus-composer'?: { key: string }
     }
@@ -70,7 +70,7 @@ describe('shortcut center lifecycle', () => {
   it('clears one override and restores its default binding', () => {
     const center = mount()
     center.beginRecording('focus-composer')
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'g', metaKey: true, altKey: true }))
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'g', metaKey: true }))
     expect(center.getSnapshot().overridden.has('focus-composer')).toBe(true)
 
     center.clearOverride('focus-composer')
@@ -83,10 +83,23 @@ describe('shortcut center lifecycle', () => {
 
   it('cancels recording with Escape without closing native Settings', () => {
     const center = mount()
+    center.open()
     center.beginRecording('settings')
+    expect(document.querySelector('[data-dsh-shortcut-status]')?.textContent).toContain('Esc')
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     expect(center.getSnapshot().recording).toBeUndefined()
     expect(center.getSnapshot().message.key).toBe('messageCanceled')
+    expect(document.querySelector('[data-dsh-shortcut-root]')).not.toBeNull()
+    center.dispose()
+  })
+
+  it('keeps the Escape hint after an invalid shortcut attempt', () => {
+    const center = mount()
+    center.open()
+    center.beginRecording('settings')
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'x' }))
+    expect(document.querySelector('[data-dsh-shortcut-status]')?.textContent).toContain('Esc')
+    expect(center.getSnapshot().recording).toBe('settings')
     center.dispose()
   })
 
@@ -94,7 +107,7 @@ describe('shortcut center lifecycle', () => {
     const center = mount()
     center.open()
     document.querySelector<HTMLButtonElement>('[data-dsh-shortcut-binding="focus-composer"]')?.click()
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, shiftKey: true }))
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))
     expect(document.querySelector('[data-dsh-shortcut-status]')?.textContent).toContain('冲突')
     expect(window.localStorage.getItem('dsh.shortcut.bindings.v1')).toBeNull()
     center.dispose()

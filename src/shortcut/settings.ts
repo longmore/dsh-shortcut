@@ -68,16 +68,15 @@ export function ShortcutSettingsSection(props: ShortcutSettingsProps): unknown {
         title: props.t('edit'),
         onClick: () => { props.center.beginRecording(id) },
       }, h(icons.IconEditOutline16, { size: 16, 'aria-hidden': 'true' })),
-      overridden
-        ? h('button', {
-            type: 'button',
-            'data-dsh-shortcut-icon-button': '',
-            'data-dsh-shortcut-clear': id,
-            'aria-label': `${props.t('clear')} ${copy.title}`,
-            title: props.t('clear'),
-            onClick: () => { props.center.clearOverride(id) },
-          }, h(icons.IconTrashOutline16, { size: 16, 'aria-hidden': 'true' }))
-        : h('span', { 'data-dsh-shortcut-icon-placeholder': '', 'aria-hidden': 'true' }),
+      h('button', {
+        type: 'button',
+        'data-dsh-shortcut-icon-button': '',
+        'data-dsh-shortcut-clear': id,
+        disabled: !overridden,
+        'aria-label': `${props.t('clear')} ${copy.title}`,
+        title: overridden ? props.t('clear') : undefined,
+        onClick: () => { props.center.clearOverride(id) },
+      }, h(icons.IconTrashOutline16, { size: 16, 'aria-hidden': 'true' })),
     )
   })
 
@@ -106,6 +105,7 @@ export function ShortcutSettingsSection(props: ShortcutSettingsProps): unknown {
     ),
     h('p', {
       'data-dsh-shortcut-settings-status': '',
+      'data-recording': String(state.recording !== undefined),
       'data-error': String(state.error),
       role: state.error ? 'alert' : 'status',
     }, translateMessage(state.message, props.t)),

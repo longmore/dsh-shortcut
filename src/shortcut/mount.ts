@@ -66,7 +66,7 @@ const CSS = `
 [data-dsh-shortcut-status][data-error="true"] { color: var(--dsw-alias-status-danger, #ff7b72); }
 [data-dsh-shortcut-reset]:hover { color: inherit; }
 [data-dsh-shortcut-settings] { box-sizing: border-box; width: 100%; color: var(--dsw-alias-label-primary, #f5f7fb); }
-[data-dsh-shortcut-settings-toolbar] { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+[data-dsh-shortcut-settings-toolbar] { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 [data-dsh-shortcut-search] { position: relative; flex: 1; color: var(--dsw-alias-label-tertiary, #7f8794); }
 [data-dsh-shortcut-search] > svg { pointer-events: none; position: absolute; top: 50%; left: 12px; transform: translateY(-50%); }
 [data-dsh-shortcut-search] input { box-sizing: border-box; width: 100%; height: 38px; padding: 0 34px 0 36px; border: 1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.12)); border-radius: 9px; outline: none; background: var(--dsw-alias-bg-layer-1, rgba(255,255,255,.035)); color: inherit; font: inherit; font-size: 13px; }
@@ -75,20 +75,26 @@ const CSS = `
 [data-dsh-shortcut-clear-all] { flex: none; height: 34px; padding: 0 11px; border: 1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.12)); border-radius: 8px; background: transparent; color: var(--dsw-alias-label-secondary, #a1a7b3); cursor: pointer; font: inherit; font-size: 12px; }
 [data-dsh-shortcut-clear-all]:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover, rgba(255,255,255,.06)); color: inherit; }
 [data-dsh-shortcut-clear-all]:disabled { cursor: default; opacity: .42; }
-[data-dsh-shortcut-settings-list] { overflow: hidden; border: 1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.1)); border-radius: 12px; }
-[data-dsh-shortcut-settings-row] { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 8px; min-height: 68px; padding: 8px 10px 8px 14px; border-bottom: 1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.08)); }
+[data-dsh-shortcut-settings-list] { overflow: hidden; border-top: 1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.1)); border-bottom: 1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.1)); }
+[data-dsh-shortcut-settings-row] { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 10px; min-height: 76px; padding: 11px 2px 11px 0; border-bottom: 1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.09)); }
 [data-dsh-shortcut-settings-row]:last-child { border-bottom: none; }
-[data-dsh-shortcut-settings-row]:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(255,255,255,.04)); }
-[data-dsh-shortcut-settings-binding] { min-width: 86px; height: 32px; padding: 0 10px; border: 1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.13)); border-radius: 8px; background: var(--dsw-alias-bg-layer-1, rgba(255,255,255,.04)); color: inherit; cursor: pointer; font: 12px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace); }
-[data-dsh-shortcut-settings-binding][data-recording="true"] { border-color: var(--dsw-alias-state-business-primary, #4d6bfe); color: var(--dsw-alias-state-business-primary, #8da2ff); }
-[data-dsh-shortcut-icon-button] { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--dsw-alias-label-tertiary, #7f8794); cursor: pointer; }
-[data-dsh-shortcut-icon-button]:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(255,255,255,.06)); color: var(--dsw-alias-label-primary, #f5f7fb); }
-[data-dsh-shortcut-icon-placeholder] { width: 30px; height: 30px; }
-[data-dsh-shortcut-settings-status] { min-height: 20px; margin: 10px 2px 0; color: var(--dsw-alias-label-tertiary, #7f8794); font-size: 12px; line-height: 20px; }
+[data-dsh-shortcut-settings-row]:hover { background: color-mix(in srgb, var(--dsw-alias-interactive-bg-hover, rgba(255,255,255,.04)) 72%, transparent); }
+[data-dsh-shortcut-settings-row] [data-dsh-shortcut-title] { font-size: 14px; font-weight: 620; line-height: 21px; }
+[data-dsh-shortcut-settings-row] [data-dsh-shortcut-detail] { margin-top: 1px; font-size: 12px; line-height: 18px; }
+[data-dsh-shortcut-settings-binding] { min-width: 0; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--dsw-alias-label-primary, #fff) 8%, transparent); color: var(--dsw-alias-label-secondary, #b7bbc3); cursor: pointer; font: inherit; font-size: 14px; line-height: 1; letter-spacing: 0; }
+[data-dsh-shortcut-settings-binding]:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(255,255,255,.1)); color: var(--dsw-alias-label-primary, #f5f7fb); }
+[data-dsh-shortcut-settings-binding][data-recording="true"] { box-shadow: inset 0 0 0 1px var(--dsw-alias-state-business-primary, #4d6bfe); color: var(--dsw-alias-state-business-primary, #8da2ff); }
+[data-dsh-shortcut-icon-button] { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--dsw-alias-label-tertiary, #8c919a); cursor: pointer; }
+[data-dsh-shortcut-icon-button]:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover, rgba(255,255,255,.06)); color: var(--dsw-alias-label-primary, #f5f7fb); }
+[data-dsh-shortcut-icon-button][data-dsh-shortcut-clear] { margin-left: clamp(48px, 9vw, 220px); }
+[data-dsh-shortcut-icon-button]:disabled { cursor: default; opacity: .52; }
+[data-dsh-shortcut-settings-status] { min-height: 20px; margin: 10px 4px 0; color: var(--dsw-alias-label-tertiary, #8c919a); font-size: 12px; line-height: 20px; }
+[data-dsh-shortcut-settings-status][data-recording="true"] { color: var(--dsw-alias-state-business-primary, #6c8cff); }
 [data-dsh-shortcut-settings-status][data-error="true"] { color: var(--dsw-alias-state-error-primary, #ff7b72); }
-[data-dsh-shortcut-settings-empty] { padding: 32px 16px; color: var(--dsw-alias-label-tertiary, #7f8794); text-align: center; font-size: 13px; }
+[data-dsh-shortcut-settings-empty] { padding: 40px 16px; color: var(--dsw-alias-label-tertiary, #8c919a); text-align: center; font-size: 13px; }
 [data-dsh-shortcut-visually-hidden] { clip: rect(0 0 0 0); clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
-@media (max-width: 560px) { [data-dsh-shortcut-row] { grid-template-columns: minmax(0, 1fr) auto; } [data-dsh-shortcut-run] { display: none; } }
+@media (max-width: 720px) { [data-dsh-shortcut-icon-button][data-dsh-shortcut-clear] { margin-left: 18px; } }
+@media (max-width: 560px) { [data-dsh-shortcut-row] { grid-template-columns: minmax(0, 1fr) auto; } [data-dsh-shortcut-run] { display: none; } [data-dsh-shortcut-settings-row] { min-height: 72px; } }
 @media (prefers-reduced-motion: no-preference) { [data-dsh-shortcut-panel] { animation: dsh-shortcut-in .12s ease-out; } @keyframes dsh-shortcut-in { from { opacity: 0; transform: translateY(-7px) scale(.985); } } }
 `
 
@@ -104,7 +110,8 @@ export function mountShortcutCenter(
   t: ShortcutTranslate,
   subscribeLocale?: (listener: () => void) => () => void,
 ): ShortcutCenter {
-  const defaults = defaultShortcuts(applePlatform(window))
+  const isApplePlatform = applePlatform(window)
+  const defaults = defaultShortcuts(isApplePlatform)
   let overrides: ShortcutOverrides = {}
   try {
     overrides = parseShortcutOverrides(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? 'null'), defaults)

@@ -6,7 +6,8 @@
 
 ## 功能
 
-- macOS 使用 `Command+Shift+K`，其他平台使用 `Ctrl+Shift+K` 打开快捷键中心。
+- 默认快捷键统一为 `Mod+Key`：macOS 的 Mod 是 Command，Windows/Linux 是 Ctrl；用户修改时可使用任意修饰键组合。
+- macOS 使用 `Command+K`，其他平台使用 `Ctrl+K` 打开快捷键中心。
 - 可在 DSH 原生“设置 → 快捷键”Tab 中查看、搜索和管理全部快捷键。
 - 跟随 DSH 中英文设置即时切换，包括已打开的快捷键中心和操作状态提示。
 - 无需鼠标即可聚焦输入框、新建会话、打开设置及前后切换会话。
@@ -17,16 +18,20 @@
 - 可通过 DSH 原生 `/shortcuts` 命令打开同一面板。
 - 插件卸载时会清理全局监听器、样式和 DOM 节点。
 
+## 图片示例
+
+![DSH 快捷键设置示例](docs/images/dsh-shortcut-settings.png)
+
 ## 默认快捷键
 
 | 操作 | macOS | Windows/Linux |
 |---|---|---|
-| 打开快捷键中心 | `Command+Shift+K` | `Ctrl+Shift+K` |
-| 聚焦输入框 | `Command+Option+F` | `Ctrl+Alt+F` |
-| 新建会话 | `Command+Option+N` | `Ctrl+Alt+N` |
-| 打开设置 | `Command+Option+,` | `Ctrl+Alt+,` |
-| 上一个会话 | `Command+Option+Up` | `Ctrl+Alt+Up` |
-| 下一个会话 | `Command+Option+Down` | `Ctrl+Alt+Down` |
+| 打开快捷键中心 | `Command+K` | `Ctrl+K` |
+| 聚焦输入框 | `Command+F` | `Ctrl+F` |
+| 新建会话 | `Command+N` | `Ctrl+N` |
+| 打开设置 | `Command+,` | `Ctrl+,` |
+| 上一个会话 | `Command+Up` | `Ctrl+Up` |
+| 下一个会话 | `Command+Down` | `Ctrl+Down` |
 
 ## 开发验证
 

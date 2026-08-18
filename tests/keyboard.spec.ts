@@ -11,27 +11,39 @@ import {
 } from '../src/shortcut/keyboard.ts'
 
 describe('shortcut keyboard policy', () => {
-  it('uses a palette binding that does not collide with Spotlight', () => {
+  it('uses only the platform primary modifier plus one key', () => {
     expect(defaultShortcuts(true).panel).toEqual({
-      key: 'k', metaKey: true, ctrlKey: false, altKey: false, shiftKey: true,
+      key: 'k', metaKey: true, ctrlKey: false, altKey: false, shiftKey: false,
     })
     expect(defaultShortcuts(false).panel).toEqual({
-      key: 'k', metaKey: false, ctrlKey: true, altKey: false, shiftKey: true,
+      key: 'k', metaKey: false, ctrlKey: true, altKey: false, shiftKey: false,
     })
+    for (const binding of Object.values(defaultShortcuts(true))) {
+      expect(binding).toMatchObject({ metaKey: true, ctrlKey: false, altKey: false, shiftKey: false })
+    }
+    for (const binding of Object.values(defaultShortcuts(false))) {
+      expect(binding).toMatchObject({ metaKey: false, ctrlKey: true, altKey: false, shiftKey: false })
+    }
   })
 
-  it('requires a modifier and a non-modifier key', () => {
-    expect(shortcutFromEvent({ key: 'f', metaKey: false, ctrlKey: false, altKey: false, shiftKey: true })).toBeUndefined()
+  it('accepts any modifier combination plus a non-modifier key', () => {
+    expect(shortcutFromEvent({ key: 'f', metaKey: false, ctrlKey: false, altKey: false, shiftKey: false })).toBeUndefined()
     expect(shortcutFromEvent({ key: 'Meta', metaKey: true, ctrlKey: false, altKey: false, shiftKey: false })).toBeUndefined()
-    expect(shortcutFromEvent({ key: 'F', metaKey: true, ctrlKey: false, altKey: true, shiftKey: false })).toEqual({
-      key: 'f', metaKey: true, ctrlKey: false, altKey: true, shiftKey: false,
+    expect(shortcutFromEvent({ key: 'F', metaKey: true, ctrlKey: false, altKey: false, shiftKey: false })).toEqual({
+      key: 'f', metaKey: true, ctrlKey: false, altKey: false, shiftKey: false,
+    })
+    expect(shortcutFromEvent({ key: 'f', metaKey: true, ctrlKey: true, altKey: true, shiftKey: true })).toEqual({
+      key: 'f', metaKey: true, ctrlKey: true, altKey: true, shiftKey: true,
+    })
+    expect(shortcutFromEvent({ key: 'F', metaKey: false, ctrlKey: false, altKey: false, shiftKey: true })).toEqual({
+      key: 'f', metaKey: false, ctrlKey: false, altKey: false, shiftKey: true,
     })
   })
 
   it('merges only valid persisted bindings over defaults', () => {
     const defaults = defaultShortcuts(true)
     const parsed = parseShortcutMap({
-      panel: { key: 'p', metaKey: true, ctrlKey: false, altKey: false, shiftKey: true },
+      panel: { key: 'p', metaKey: true, ctrlKey: false, altKey: false, shiftKey: false },
       settings: { key: 'x' },
     }, defaults)
     expect(parsed.panel.key).toBe('p')
@@ -55,7 +67,9 @@ describe('shortcut keyboard policy', () => {
   })
 
   it('formats platform labels', () => {
-    expect(formatShortcut(defaultShortcuts(true).panel, true)).toBe('⇧⌘K')
-    expect(formatShortcut(defaultShortcuts(false).panel, false)).toBe('Ctrl+Shift+K')
+    expect(formatShortcut(defaultShortcuts(true).panel, true)).toBe('⌘K')
+    expect(formatShortcut(defaultShortcuts(false).panel, false)).toBe('Ctrl+K')
+    expect(formatShortcut(defaultShortcuts(true)['previous-session'], true)).toBe('⌘↑')
+    expect(formatShortcut(defaultShortcuts(true)['next-session'], true)).toBe('⌘↓')
   })
 })

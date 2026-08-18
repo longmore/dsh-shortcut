@@ -45,25 +45,25 @@ function shortcut(key: string, modifiers: Partial<Omit<Shortcut, 'key'>>): Short
   }
 }
 
-/** Platform defaults avoid Spotlight's Command/Control-K binding. */
+/** Every default is the platform's primary modifier plus one distinct key. */
 export function defaultShortcuts(applePlatform: boolean): ShortcutMap {
   const mod = applePlatform ? { metaKey: true } : { ctrlKey: true }
   return {
-    panel: shortcut('k', { ...mod, shiftKey: true }),
-    'focus-composer': shortcut('f', { ...mod, altKey: true }),
-    'new-session': shortcut('n', { ...mod, altKey: true }),
-    settings: shortcut(',', { ...mod, altKey: true }),
-    'previous-session': shortcut('ArrowUp', { ...mod, altKey: true }),
-    'next-session': shortcut('ArrowDown', { ...mod, altKey: true }),
+    panel: shortcut('k', mod),
+    'focus-composer': shortcut('f', mod),
+    'new-session': shortcut('n', mod),
+    settings: shortcut(',', mod),
+    'previous-session': shortcut('ArrowUp', mod),
+    'next-session': shortcut('ArrowDown', mod),
   }
 }
 
-/** Admit a shortcut only when a non-modifier key is combined with a modifier. */
+/** Admit a non-modifier key combined with any one or more modifiers. */
 export function shortcutFromEvent(event: ShortcutEvent): Shortcut | undefined {
   const key = normalizedKey(event.key)
   if (key === '' || MODIFIER_KEYS.has(key.toLocaleLowerCase())) return undefined
-  if (!event.metaKey && !event.ctrlKey && !event.altKey) return undefined
-  return { key, metaKey: event.metaKey, ctrlKey: event.ctrlKey, altKey: event.altKey, shiftKey: event.shiftKey }
+  if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) return undefined
+  return shortcut(key, event)
 }
 
 /** Parse one unknown persisted shortcut. */
@@ -130,8 +130,14 @@ export function formatShortcut(binding: Shortcut, applePlatform: boolean): strin
   if (binding.altKey) parts.push(applePlatform ? '⌥' : 'Alt+')
   if (binding.shiftKey) parts.push(applePlatform ? '⇧' : 'Shift+')
   if (binding.metaKey) parts.push(applePlatform ? '⌘' : 'Meta+')
+  const namedKeys: Record<string, string> = {
+    ArrowUp: '↑',
+    ArrowDown: '↓',
+    ArrowLeft: '←',
+    ArrowRight: '→',
+  }
   const key = binding.key === ' '
     ? 'Space'
-    : binding.key.length === 1 ? binding.key.toLocaleUpperCase() : binding.key.replace('Arrow', '')
+    : namedKeys[binding.key] ?? (binding.key.length === 1 ? binding.key.toLocaleUpperCase() : binding.key)
   return `${parts.join('')}${key}`
 }
