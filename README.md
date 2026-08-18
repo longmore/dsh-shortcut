@@ -1,8 +1,23 @@
-# DSH Shortcut
+<div align="center">
 
-[简体中文](README.zh.md) | English
+# ⌨️ DSH Shortcut
 
-A customizable keyboard shortcut center for DSH
+**A customizable keyboard shortcut center for DeepSeek Harness Web — navigate, act, and switch sessions without leaving the keyboard.**
+
+[![Language: English](https://img.shields.io/badge/language-English-0b84d8?style=for-the-badge)](README.md)
+[![语言：简体中文](https://img.shields.io/badge/语言-简体中文-0b84d8?style=for-the-badge)](README.zh.md)
+
+![Version](https://img.shields.io/badge/version-v0.1.0-f26b38?style=for-the-badge)
+[![License: MIT](https://img.shields.io/badge/license-MIT-e6c700?style=for-the-badge)](LICENSE)
+![Node.js](https://img.shields.io/badge/node.js-%3E%3D22.19-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?style=for-the-badge&logo=typescript&logoColor=white)
+![DSH Web Plugin](https://img.shields.io/badge/DSH-Web_Plugin-6c5ce7?style=for-the-badge)
+
+[✨ Features](#features) · [🖼️ Screenshot](#screenshot) · [⌨️ Default shortcuts](#default-shortcuts) · [🚀 Install](#install-into-dsh-web) · [🛠️ Development](#development) · [📄 License](#license-and-attribution)
+
+</div>
+
+> **Six everyday actions, one native DSH panel** — discover, customize, and restore keyboard shortcuts while keeping every preference local to your browser.
 
 ## Features
 

@@ -1,8 +1,23 @@
-# DSH Shortcut
+<div align="center">
 
-简体中文 | [English](README.md)
+# ⌨️ DSH Shortcut
 
-一个属于 DSH的 可配置快捷键插件。
+**专为 DeepSeek Harness Web 打造的可配置快捷键中心——无需离开键盘，即可快速导航、执行操作和切换会话。**
+
+[![语言：简体中文](https://img.shields.io/badge/语言-简体中文-0b84d8?style=for-the-badge)](README.zh.md)
+[![Language: English](https://img.shields.io/badge/language-English-0b84d8?style=for-the-badge)](README.md)
+
+![版本](https://img.shields.io/badge/版本-v0.1.0-f26b38?style=for-the-badge)
+[![许可证：MIT](https://img.shields.io/badge/许可证-MIT-e6c700?style=for-the-badge)](LICENSE)
+![Node.js](https://img.shields.io/badge/node.js-%3E%3D22.19-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?style=for-the-badge&logo=typescript&logoColor=white)
+![DSH Web 插件](https://img.shields.io/badge/DSH-Web_插件-6c5ce7?style=for-the-badge)
+
+[✨ 功能](#功能) · [🖼️ 图片示例](#图片示例) · [⌨️ 默认快捷键](#默认快捷键) · [🚀 安装](#安装到-dsh-web) · [🛠️ 开发验证](#开发验证) · [📄 许可](#许可与来源)
+
+</div>
+
+> **六个高频操作，一个原生 DSH 面板**——集中查看、自定义和恢复快捷键，所有偏好仅保存在当前浏览器中。
 
 ## 功能
 
