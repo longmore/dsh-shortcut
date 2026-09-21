@@ -68,6 +68,8 @@ dsh --profile web
 
 该插件是独立 Cordis bundle。Host 侧不保存状态，浏览器侧通过 DSH 标准 client channel 加载，注册原生 `settings.section`，并使用 `sessions`、`commandUi`、`slots` 和 `locale` 服务。
 
+0.2.0 版本面向 DSH 0.1.6 及以上版本，不再注入已经移除的 `@deepseek-ai/dsh-client-runtime` 聚合包，而是分别注入会话控制器、命令 UI、渲染器、设置、基础组件和多语言模块。
+
 “新建会话”和“打开设置”会触发当前可见的 DSH 原生按钮。如果后续 DSH 修改了按钮文案，需要同步更新 `src/shortcut/actions.ts` 中的匹配规则。
 
 ## 许可与来源

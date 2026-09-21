@@ -68,6 +68,8 @@ dsh --profile web
 
 The plugin is a standalone Cordis bundle. Its host half is intentionally empty; the browser half uses the standard DSH client channel, registers a native `settings.section`, and consumes the `sessions`, `commandUi`, `slots`, and `locale` services.
 
+Version 0.2.0 targets DSH 0.1.6 and later. It injects the individual session controller, command UI, renderer, settings, primitives, and locale modules instead of the removed `@deepseek-ai/dsh-client-runtime` aggregate.
+
 The New Session and Settings actions delegate to the matching visible native UI controls. If DSH changes those labels, the selectors in `src/shortcut/actions.ts` must be updated.
 
 ## License and attribution
